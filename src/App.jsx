@@ -12,6 +12,7 @@ const THEME_KEY = 'cgpa-tracker-theme'
 function App() {
   const {
     data,
+    syncStatus,
     updateProfile,
     addSemester,
     updateSemester,
@@ -86,7 +87,13 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>Data stored locally in your browser using Local Storage.</p>
+        <p>
+          {syncStatus === 'postgres'
+            ? 'Synced with PostgreSQL backend.'
+            : syncStatus === 'connecting'
+              ? 'Connecting to PostgreSQL backend...'
+              : 'Offline mode: saved in browser Local Storage.'}
+        </p>
         <button
           type="button"
           className="btn btn--ghost btn--danger"
