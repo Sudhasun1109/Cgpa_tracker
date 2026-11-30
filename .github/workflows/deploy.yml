@@ -15,32 +15,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout GitHub repository
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # 2. Setup Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # 4. Build React frontend
       - name: Build frontend
         run: npm run build
 
+      # 5. Configure SSH
       - name: Configure SSH
         env:
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
           EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
         run: |
           mkdir -p ~/.ssh
+
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/cgpa_ec2_key
+
           chmod 600 ~/.ssh/cgpa_ec2_key
+
           printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
           chmod 600 ~/.ssh/known_hosts
 
+      # 6. Prepare EC2 deployment directory
       - name: Prepare remote directory
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -52,6 +62,7 @@ jobs:
             "$EC2_USER@$EC2_HOST" \
             'mkdir -p /var/www/cgpa-tracker-frontend'
 
+      # 7. Deploy frontend to EC2
       - name: Deploy frontend
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -62,6 +73,7 @@ jobs:
             dist/ \
             "$EC2_USER@$EC2_HOST:/var/www/cgpa-tracker-frontend/"
 
+      # 8. Verify deployment
       - name: Verify deployment
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -72,3 +84,9 @@ jobs:
             -o StrictHostKeyChecking=yes \
             "$EC2_USER@$EC2_HOST" \
             'test -s /var/www/cgpa-tracker-frontend/index.html && echo "Deployment verified successfully"'
+
+      # 9. Cleanup SSH private key
+      - name: Cleanup SSH key
+        if: always()
+        run: |
+          rm -f ~/.ssh/cgpa_ec2_key
