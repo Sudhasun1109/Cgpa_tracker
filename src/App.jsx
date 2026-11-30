@@ -5,9 +5,11 @@ import Header from './components/Header'
 import Dashboard from './components/Dashboard'
 import StudentProfile from './components/StudentProfile'
 import SemesterList from './components/SemesterList'
+import LoginPage from './components/LoginPage'
 import './App.css'
 
 const THEME_KEY = 'cgpa-tracker-theme'
+const AUTH_KEY = 'cgpa-tracker-auth'
 
 function App() {
   const {
@@ -31,6 +33,15 @@ function App() {
     }
   })
 
+  const [auth, setAuth] = useState(() => {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY)
+      return raw ? JSON.parse(raw) : null
+    } catch {
+      return null
+    }
+  })
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     try {
@@ -42,6 +53,46 @@ function App() {
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }
+
+  const handleAuthSuccess = (payload) => {
+    const nextAuth = { token: payload.token, user: payload.user }
+    setAuth(nextAuth)
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(nextAuth))
+    } catch {
+      // ignore
+    }
+  }
+
+  const handleGuest = () => {
+    const guestAuth = { user: { name: 'Guest', guest: true } }
+    setAuth(guestAuth)
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(guestAuth))
+    } catch {
+      // ignore
+    }
+  }
+
+  const handleLogout = () => {
+    setAuth(null)
+    try {
+      localStorage.removeItem(AUTH_KEY)
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!auth) {
+    return (
+      <LoginPage
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onAuthSuccess={handleAuthSuccess}
+        onGuest={handleGuest}
+      />
+    )
   }
 
   const { cgpa, totalCredits } = calculateCgpa(data.semesters)
@@ -63,8 +114,10 @@ function App() {
         totalCredits={totalCredits}
         semesterCount={data.semesters.length}
         studentName={data.profile.name}
+        authUser={auth.user}
         theme={theme}
         onToggleTheme={toggleTheme}
+        onLogout={handleLogout}
       />
 
       <main className="workspace">

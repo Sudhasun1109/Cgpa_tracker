@@ -3,9 +3,13 @@ export default function Header({
   totalCredits,
   semesterCount,
   studentName,
+  authUser,
   theme,
   onToggleTheme,
+  onLogout,
 }) {
+  const displayName = studentName?.trim() || authUser?.name || authUser?.email
+
   return (
     <header className="topbar">
       <div className="topbar__brand">
@@ -13,8 +17,8 @@ export default function Header({
         <div className="topbar__title-group">
           <h1>CGPA Studio</h1>
           <p>
-            {studentName?.trim()
-              ? `Academic record for ${studentName.trim()}`
+            {displayName
+              ? `Academic record for ${displayName}`
               : 'Track semesters, credits, and cumulative performance'}
           </p>
         </div>
@@ -44,6 +48,10 @@ export default function Header({
         >
           <span>{theme === 'light' ? '🌙' : '☀️'}</span>
           <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+        </button>
+
+        <button type="button" className="btn btn--ghost" onClick={onLogout}>
+          {authUser?.guest ? 'Sign In' : 'Sign Out'}
         </button>
       </div>
     </header>

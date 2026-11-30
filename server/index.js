@@ -6,9 +6,126 @@ import { initDb, pool } from './db.js'
 
 const app = express()
 const PORT = Number(process.env.PORT) || 5000
+const AUTH_SECRET = process.env.AUTH_SECRET || 'cgpa-studio-dev-secret'
 
 app.use(cors())
 app.use(express.json())
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex')
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex')
+  return `${salt}:${derived}`
+}
+
+function verifyPassword(password, storedHash) {
+  const [salt, key] = String(storedHash).split(':')
+  if (!salt || !key) return false
+  const derived = crypto.scryptSync(password, salt, 64)
+  const keyBuf = Buffer.from(key, 'hex')
+  return keyBuf.length === derived.length && crypto.timingSafeEqual(derived, keyBuf)
+}
+
+function signToken(payload) {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url')
+  const sig = crypto
+    .createHmac('sha256', AUTH_SECRET)
+    .update(body)
+    .digest('base64url')
+  return `${body}.${sig}`
+}
+
+function verifyToken(token) {
+  if (!token) return null
+  const [body, sig] = token.split('.')
+  if (!body || !sig) return null
+  const expected = crypto
+    .createHmac('sha256', AUTH_SECRET)
+    .update(body)
+    .digest('base64url')
+  if (sig !== expected) return null
+  try {
+    return JSON.parse(Buffer.from(body, 'base64url').toString('utf8'))
+  } catch {
+    return null
+  }
+}
+
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase()
+    const password = String(req.body.password || '')
+    const name = String(req.body.name || '').trim()
+
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ error: 'Valid email is required' })
+    }
+    if (password.length < 6) {
+      return res
+        .status(400)
+        .json({ error: 'Password must be at least 6 characters' })
+    }
+
+    const existing = await pool.query('SELECT id FROM users WHERE email = $1', [
+      email,
+    ])
+    if (existing.rowCount) {
+      return res.status(409).json({ error: 'Email is already registered' })
+    }
+
+    const id = crypto.randomUUID()
+    const passwordHash = hashPassword(password)
+    await pool.query(
+      'INSERT INTO users (id, email, name, password_hash) VALUES ($1, $2, $3, $4)',
+      [id, email, name, passwordHash],
+    )
+
+    const user = { id, email, name }
+    const token = signToken(user)
+    res.status(201).json({ token, user })
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase()
+    const password = String(req.body.password || '')
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' })
+    }
+
+    const result = await pool.query(
+      'SELECT id, email, name, password_hash FROM users WHERE email = $1',
+      [email],
+    )
+    if (!result.rowCount) {
+      return res.status(401).json({ error: 'Invalid email or password' })
+    }
+
+    const row = result.rows[0]
+    if (!verifyPassword(password, row.password_hash)) {
+      return res.status(401).json({ error: 'Invalid email or password' })
+    }
+
+    const user = { id: row.id, email: row.email, name: row.name }
+    const token = signToken(user)
+    res.json({ token, user })
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+app.get('/api/auth/me', (req, res) => {
+  const authHeader = req.headers.authorization || ''
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
+  const user = verifyToken(token)
+  if (!user) {
+    return res.status(401).json({ error: 'Unauthorized' })
+  }
+  res.json({ user })
+})
 
 app.get('/api/health', async (_req, res) => {
   try {
