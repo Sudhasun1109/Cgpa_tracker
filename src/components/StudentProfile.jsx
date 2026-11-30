@@ -10,9 +10,9 @@ export default function StudentProfile({ profile, onChange }) {
     <section className="card">
       <div className="card__header">
         <h2>Student Profile</h2>
-        <p>Saved automatically in this browser.</p>
+        <p>Your details are saved automatically in this browser.</p>
       </div>
-      <div className="profile-stack">
+      <div className="profile-grid">
         {fields.map(({ key, label, placeholder }) => (
           <label key={key} className="field">
             <span>{label}</span>
