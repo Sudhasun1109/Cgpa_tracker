@@ -46,28 +46,28 @@ export default function LoginPage({ theme, onToggleTheme, onAuthSuccess, onGuest
     <div className="auth-split">
       <section className="auth-showcase">
         <div className="auth-showcase__brand">
-          <div className="auth-showcase__logo">CG</div>
+          <div className="auth-showcase__logo" aria-hidden="true">♔</div>
           <div>
-            <strong>CGPA Studio</strong>
+            <strong>CGPA Royale</strong>
           </div>
         </div>
 
         <div className="auth-showcase__hero">
-          <h2>Your Academic Command Center.</h2>
+          <h2>Your Imperial Academic Studio.</h2>
           <p>
-            Track semester SGPAs, manage course credits, and visualize your
-            cumulative progress with PostgreSQL cloud sync.
+            Track semester SGPAs, manage course credits, and celebrate your
+            cumulative excellence with PostgreSQL cloud sync.
           </p>
 
           <div className="auth-features">
-            <div className="auth-feature">Instant SGPA &amp; CGPA ring analytics</div>
+            <div className="auth-feature">Golden CGPA ring &amp; jewel-toned analytics</div>
             <div className="auth-feature">PostgreSQL persistence with offline fallback</div>
-            <div className="auth-feature">Daylight &amp; Obsidian Neon themes</div>
+            <div className="auth-feature">Royal Amethyst &amp; Midnight Velvet themes</div>
           </div>
         </div>
 
         <div className="auth-showcase__foot">
-          Built for college students · Data stays yours
+          Crafted for academic excellence · Data stays yours
         </div>
       </section>
 

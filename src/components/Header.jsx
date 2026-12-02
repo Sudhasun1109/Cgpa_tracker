@@ -13,10 +13,10 @@ export default function Header({
   return (
     <header className="cmdbar">
       <div className="cmdbar__brand">
-        <div className="cmdbar__logo">CG</div>
+        <div className="cmdbar__logo" aria-hidden="true">♔</div>
         <div className="cmdbar__title">
-          <h1>CGPA Studio</h1>
-          <p>{displayName ? `Signed in: ${displayName}` : 'Academic Command Center'}</p>
+          <h1>CGPA Royale</h1>
+          <p>{displayName ? `Signed in: ${displayName}` : 'Imperial Academic Studio'}</p>
         </div>
       </div>
 
