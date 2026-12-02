@@ -1,7 +1,6 @@
-<<<<<<< HEAD
 export default function Header({
-  cgpa,
-  totalCredits,
+  activeTab,
+  onTabChange,
   semesterCount,
   studentName,
   authUser,
@@ -12,43 +11,41 @@ export default function Header({
   const displayName = studentName?.trim() || authUser?.name || authUser?.email
 
   return (
-    <header className="topbar">
-      <div className="topbar__brand">
-        <div className="topbar__logo">CG</div>
-        <div className="topbar__title-group">
+    <header className="cmdbar">
+      <div className="cmdbar__brand">
+        <div className="cmdbar__logo">CG</div>
+        <div className="cmdbar__title">
           <h1>CGPA Studio</h1>
-          <p>
-            {displayName
-              ? `Academic record for ${displayName}`
-              : 'Track semesters, credits, and cumulative performance'}
-          </p>
-=======
-export default function Header({ cgpa, totalCredits, semesterCount }) {
-  return (
-    <header className="header">
-      <div className="header__brand">
-        <div className="header__logo">CG</div>
-        <div>
-          <h1>CGPA Tracker</h1>
-          <p>Maintain and track your academic performance</p>
->>>>>>> parent of da52ed5 (change ui/ux)
+          <p>{displayName ? `Signed in: ${displayName}` : 'Academic Command Center'}</p>
         </div>
       </div>
-      <div className="header__stats">
-        <div className="stat-pill">
-          <span className="stat-pill__label">Overall CGPA</span>
-          <span className="stat-pill__value">{cgpa}</span>
-        </div>
-        <div className="stat-pill stat-pill--muted">
-          <span className="stat-pill__label">Credits</span>
-          <span className="stat-pill__value">{totalCredits}</span>
-        </div>
-        <div className="stat-pill stat-pill--muted">
-          <span className="stat-pill__label">Semesters</span>
-          <span className="stat-pill__value">{semesterCount}</span>
-        </div>
-<<<<<<< HEAD
 
+      <nav className="cmdbar__nav" aria-label="Workspace sections">
+        <button
+          type="button"
+          className={`nav-tab ${activeTab === 'semesters' ? 'nav-tab--active' : ''}`}
+          onClick={() => onTabChange('semesters')}
+        >
+          <span>Semesters</span>
+          <span className="nav-tab__count">{semesterCount}</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-tab ${activeTab === 'analytics' ? 'nav-tab--active' : ''}`}
+          onClick={() => onTabChange('analytics')}
+        >
+          <span>Analytics</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-tab ${activeTab === 'profile' ? 'nav-tab--active' : ''}`}
+          onClick={() => onTabChange('profile')}
+        >
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div className="cmdbar__actions">
         <button
           type="button"
           className="theme-toggle"
@@ -62,8 +59,6 @@ export default function Header({ cgpa, totalCredits, semesterCount }) {
         <button type="button" className="btn btn--ghost" onClick={onLogout}>
           {authUser?.guest ? 'Sign In' : 'Sign Out'}
         </button>
-=======
->>>>>>> parent of da52ed5 (change ui/ux)
       </div>
     </header>
   )

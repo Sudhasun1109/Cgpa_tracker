@@ -1,18 +1,15 @@
+import { useEffect, useState } from 'react'
 import { useCgpaStore } from './hooks/useCgpaStore'
-import { calculateCgpa, formatGpa } from './utils/grades'
 import Header from './components/Header'
-import Dashboard from './components/Dashboard'
+import Dashboard, { KpiStrip } from './components/Dashboard'
 import StudentProfile from './components/StudentProfile'
 import SemesterList from './components/SemesterList'
 import LoginPage from './components/LoginPage'
 import './App.css'
 
-<<<<<<< HEAD
 const THEME_KEY = 'cgpa-tracker-theme'
 const AUTH_KEY = 'cgpa-tracker-auth'
 
-=======
->>>>>>> parent of da52ed5 (change ui/ux)
 function App() {
   const {
     data,
@@ -27,7 +24,8 @@ function App() {
     resetAll,
   } = useCgpaStore()
 
-<<<<<<< HEAD
+  const [activeTab, setActiveTab] = useState('semesters')
+
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem(THEME_KEY) || 'light'
@@ -98,10 +96,6 @@ function App() {
     )
   }
 
-=======
->>>>>>> parent of da52ed5 (change ui/ux)
-  const { cgpa, totalCredits } = calculateCgpa(data.semesters)
-
   const handleReset = () => {
     if (
       window.confirm(
@@ -115,35 +109,44 @@ function App() {
   return (
     <div className="app">
       <Header
-        cgpa={formatGpa(cgpa)}
-        totalCredits={totalCredits}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
         semesterCount={data.semesters.length}
-<<<<<<< HEAD
         studentName={data.profile.name}
         authUser={auth.user}
         theme={theme}
         onToggleTheme={toggleTheme}
         onLogout={handleLogout}
-=======
->>>>>>> parent of da52ed5 (change ui/ux)
       />
 
-      <main className="main">
-        <Dashboard semesters={data.semesters} />
-        <StudentProfile profile={data.profile} onChange={updateProfile} />
-        <SemesterList
-          semesters={data.semesters}
-          onAddSemester={addSemester}
-          onUpdateSemester={updateSemester}
-          onDeleteSemester={deleteSemester}
-          onAddCourse={addCourse}
-          onUpdateCourse={updateCourse}
-          onDeleteCourse={deleteCourse}
-        />
+      <KpiStrip semesters={data.semesters} />
+
+      <main className="stage">
+        {activeTab === 'semesters' && (
+          <SemesterList
+            semesters={data.semesters}
+            onAddSemester={addSemester}
+            onUpdateSemester={updateSemester}
+            onDeleteSemester={deleteSemester}
+            onAddCourse={addCourse}
+            onUpdateCourse={updateCourse}
+            onDeleteCourse={deleteCourse}
+          />
+        )}
+
+        {activeTab === 'analytics' && (
+          <Dashboard
+            semesters={data.semesters}
+            onGoToSemesters={() => setActiveTab('semesters')}
+          />
+        )}
+
+        {activeTab === 'profile' && (
+          <StudentProfile profile={data.profile} onChange={updateProfile} />
+        )}
       </main>
 
       <footer className="footer">
-<<<<<<< HEAD
         <p>
           {syncStatus === 'postgres'
             ? 'Synced with PostgreSQL backend.'
@@ -156,10 +159,6 @@ function App() {
           className="btn btn--ghost btn--danger"
           onClick={handleReset}
         >
-=======
-        <p>Data stored locally in your browser using Local Storage.</p>
-        <button type="button" className="btn btn--ghost btn--danger" onClick={handleReset}>
->>>>>>> parent of da52ed5 (change ui/ux)
           Reset All Data
         </button>
       </footer>

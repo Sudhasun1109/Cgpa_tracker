@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export default function LoginPage({ theme, onToggleTheme, onAuthSuccess, onGuest }) {
-  const [mode, setMode] = useState('login') // 'login' | 'register'
+  const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -43,34 +43,54 @@ export default function LoginPage({ theme, onToggleTheme, onAuthSuccess, onGuest
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-topbar">
-        <div className="topbar__brand">
-          <div className="topbar__logo">CG</div>
-          <div className="topbar__title-group">
-            <h1>CGPA Studio</h1>
-            <p>Academic Performance &amp; Grade Tracker</p>
+    <div className="auth-split">
+      <section className="auth-showcase">
+        <div className="auth-showcase__brand">
+          <div className="auth-showcase__logo">CG</div>
+          <div>
+            <strong>CGPA Studio</strong>
           </div>
         </div>
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={onToggleTheme}
-          aria-label="Toggle color theme"
-        >
-          <span>{theme === 'light' ? '🌙' : '☀️'}</span>
-          <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
-        </button>
-      </div>
 
-      <main className="auth-container">
-        <section className="auth-card">
+        <div className="auth-showcase__hero">
+          <h2>Your Academic Command Center.</h2>
+          <p>
+            Track semester SGPAs, manage course credits, and visualize your
+            cumulative progress with PostgreSQL cloud sync.
+          </p>
+
+          <div className="auth-features">
+            <div className="auth-feature">Instant SGPA &amp; CGPA ring analytics</div>
+            <div className="auth-feature">PostgreSQL persistence with offline fallback</div>
+            <div className="auth-feature">Daylight &amp; Obsidian Neon themes</div>
+          </div>
+        </div>
+
+        <div className="auth-showcase__foot">
+          Built for college students · Data stays yours
+        </div>
+      </section>
+
+      <section className="auth-panel">
+        <div className="auth-panel__theme">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label="Toggle color theme"
+          >
+            <span>{theme === 'light' ? '🌙' : '☀️'}</span>
+            <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+          </button>
+        </div>
+
+        <div className="auth-card">
           <div className="auth-card__header">
-            <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
+            <h2>{mode === 'login' ? 'Sign in' : 'Create account'}</h2>
             <p>
               {mode === 'login'
-                ? 'Sign in to sync your semesters with PostgreSQL.'
-                : 'Register to save your academic record.'}
+                ? 'Access your semesters and grade analytics.'
+                : 'Get started with your academic tracker.'}
             </p>
           </div>
 
@@ -164,8 +184,8 @@ export default function LoginPage({ theme, onToggleTheme, onAuthSuccess, onGuest
           >
             Continue as Guest (Local Mode)
           </button>
-        </section>
-      </main>
+        </div>
+      </section>
     </div>
   )
 }
