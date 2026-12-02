@@ -1,8 +1,8 @@
 import { calculateCgpa, calculateSemesterGpa, formatGpa } from '../utils/grades'
 
 function getStandingLabel(cgpa) {
-  if (cgpa >= 9) return 'Distinction'
-  if (cgpa >= 8) return 'First Class+'
+  if (cgpa >= 9) return 'Royal Laureate'
+  if (cgpa >= 8) return 'First Class Honors'
   if (cgpa >= 7) return 'First Class'
   if (cgpa >= 6) return 'Second Class'
   if (cgpa > 0) return 'In Progress'
@@ -54,7 +54,7 @@ export function KpiStrip({ semesters }) {
             cy="32"
             r={radius}
             fill="none"
-            stroke="#22d3ee"
+            stroke="#fbbf24"
             strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -64,19 +64,19 @@ export function KpiStrip({ semesters }) {
         </svg>
       </div>
 
-      <div className="kpi-card">
+      <div className="kpi-card kpi-card--sapphire">
         <span className="kpi-card__label">Total Credits</span>
         <span className="kpi-card__val">{totalCredits}</span>
         <span className="kpi-card__hint">Across {semesters.length} semesters</span>
       </div>
 
-      <div className="kpi-card">
+      <div className="kpi-card kpi-card--emerald">
         <span className="kpi-card__label">Courses Tracked</span>
         <span className="kpi-card__val">{courseCount}</span>
         <span className="kpi-card__hint">Graded subjects</span>
       </div>
 
-      <div className="kpi-card">
+      <div className="kpi-card kpi-card--magenta">
         <span className="kpi-card__label">Best Semester</span>
         <span className="kpi-card__val">
           {bestSemester ? formatGpa(bestSemester.sgpa) : '—'}

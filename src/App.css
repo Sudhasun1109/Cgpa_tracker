@@ -1,20 +1,21 @@
 .app {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 1.25rem 1.75rem 2.5rem;
+  padding: 1.35rem 1.85rem 2.75rem;
 }
 
-/* Top Command Bar */
+/* Royal Top Command Bar */
 .cmdbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.35rem;
+  margin-bottom: 1.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -22,33 +23,36 @@
 .cmdbar__brand {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .cmdbar__logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
   color: #ffffff;
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  box-shadow: 0 6px 16px var(--primary-soft);
+  font-size: 1.3rem;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.3);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
 }
 
 .cmdbar__title h1 {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
   line-height: 1.15;
+  background: linear-gradient(120deg, var(--primary), var(--magenta), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .cmdbar__title p {
   color: var(--text-muted);
   font-size: 0.8rem;
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
 }
 
 /* Navigation Tabs */
@@ -57,9 +61,9 @@
   align-items: center;
   gap: 0.35rem;
   background: var(--surface-2);
-  padding: 0.3rem;
+  padding: 0.32rem;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
 }
 
 .nav-tab {
@@ -71,9 +75,9 @@
   color: var(--text-muted);
   font-weight: 600;
   font-size: 0.84rem;
-  padding: 0.45rem 0.95rem;
+  padding: 0.46rem 1rem;
   border-radius: 999px;
-  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: all 0.18s ease;
 }
 
 .nav-tab:hover {
@@ -81,19 +85,24 @@
 }
 
 .nav-tab--active {
-  background: var(--surface);
-  color: var(--primary);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  background: linear-gradient(135deg, var(--primary), var(--magenta));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
 }
 
 .nav-tab__count {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.08rem 0.45rem;
+  padding: 0.08rem 0.48rem;
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
+}
+
+.nav-tab:not(.nav-tab--active) .nav-tab__count {
+  background: var(--gold-soft);
+  color: var(--gold);
 }
 
 .cmdbar__actions {
@@ -110,7 +119,7 @@
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.42rem 0.85rem;
+  padding: 0.44rem 0.9rem;
   font-size: 0.8rem;
   font-weight: 600;
   transition: background-color 0.15s, border-color 0.15s;
@@ -118,80 +127,96 @@
 
 .theme-toggle:hover {
   background: var(--surface-hover);
-  border-color: var(--primary);
+  border-color: var(--gold);
 }
 
-/* Bento KPI Strip */
+/* Royal Bento KPI Strip */
 .kpi-strip {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
+  grid-template-columns: 1.45fr repeat(3, 1fr);
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.15rem 1.3rem;
+  padding: 1.2rem 1.35rem;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.35rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card--sapphire {
+  border-top: 3px solid var(--sapphire);
+  background: linear-gradient(180deg, var(--sapphire-soft) 0%, var(--surface) 45%);
+}
+
+.kpi-card--emerald {
+  border-top: 3px solid var(--emerald);
+  background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--surface) 45%);
+}
+
+.kpi-card--magenta {
+  border-top: 3px solid var(--magenta);
+  background: linear-gradient(180deg, var(--magenta-soft) 0%, var(--surface) 45%);
 }
 
 .kpi-card--hero {
-  background: linear-gradient(135deg, var(--primary) 0%, #3730a3 100%);
+  background: linear-gradient(135deg, #4c1d95 0%, #7e22ce 52%, #be185d 100%);
   color: #ffffff;
-  border-color: transparent;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-
-[data-theme='dark'] .kpi-card--hero {
-  background: linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%);
-  border-color: rgba(129, 140, 248, 0.35);
+  box-shadow: 0 12px 32px rgba(109, 40, 217, 0.28);
 }
 
 .kpi-hero__eyebrow {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
+  letter-spacing: 0.1em;
+  color: #fde68a;
 }
 
 .kpi-hero__value {
   font-family: var(--font-display);
-  font-size: 2.35rem;
-  font-weight: 700;
+  font-size: 2.5rem;
+  font-weight: 800;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
   margin: 0.25rem 0;
+  color: #ffffff;
 }
 
 .kpi-hero__badge {
   display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.7rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
 }
 
 .kpi-ring {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.35));
 }
 
 .kpi-card__label {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -199,8 +224,8 @@
 
 .kpi-card__val {
   font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 700;
+  font-size: 1.95rem;
+  font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -222,16 +247,16 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.4rem;
+  padding: 1.45rem;
   box-shadow: var(--shadow);
 }
 
 .card__header {
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.2rem;
 }
 
 .card__header h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 0.2rem;
 }
@@ -261,7 +286,7 @@
 .sgpa-bars {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .sgpa-bar__info {
@@ -278,7 +303,7 @@
 }
 
 .sgpa-bar__track {
-  height: 9px;
+  height: 10px;
   background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
@@ -287,7 +312,7 @@
 
 .sgpa-bar__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  background: linear-gradient(90deg, #6d28d9, #db2777, #f59e0b);
   border-radius: 999px;
   min-width: 2%;
   transition: width 0.35s ease;
@@ -296,22 +321,23 @@
 .overview-summary-list {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .overview-sem-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 0.95rem;
+  padding: 0.8rem 1rem;
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold);
   border-radius: var(--radius-sm);
 }
 
 .overview-sem-row__name {
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.94rem;
 }
 
 .overview-sem-row__meta {
@@ -348,7 +374,7 @@
 .add-semester {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .add-semester input {
@@ -358,19 +384,21 @@
 .semester-list {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.2rem;
 }
 
 .semester-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
   border-radius: var(--radius);
-  padding: 1.15rem;
-  transition: border-color 0.2s ease;
+  padding: 1.2rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .semester-card:hover {
-  border-color: var(--primary);
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
 }
 
 .semester-card__header {
@@ -388,7 +416,7 @@
   background: transparent;
   border: none;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   padding: 0.2rem 0.4rem;
   margin-left: -0.4rem;
@@ -410,10 +438,11 @@
 }
 
 .badge {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: linear-gradient(135deg, var(--gold-soft), var(--magenta-soft));
+  color: var(--gold);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: 999px;
-  padding: 0.28rem 0.75rem;
+  padding: 0.28rem 0.78rem;
   font-size: 0.78rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -433,7 +462,7 @@
   align-items: end;
   margin-bottom: 1rem;
   background: var(--surface);
-  padding: 0.9rem;
+  padding: 0.95rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
 }
@@ -459,17 +488,17 @@
 .course-table th {
   text-align: left;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.65rem 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 0.68rem 0.65rem;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
 }
 
 .course-table td {
-  padding: 0.45rem 0.6rem;
+  padding: 0.45rem 0.65rem;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
@@ -500,7 +529,7 @@
 .inline-input:focus,
 .inline-select:focus {
   background: var(--surface);
-  border-color: var(--primary);
+  border-color: var(--gold);
 }
 
 .inline-input--code {
@@ -519,14 +548,14 @@
   white-space: nowrap;
 }
 
-/* Buttons */
+/* Royal Buttons */
 .btn {
   border: none;
   border-radius: var(--radius-sm);
-  padding: 0.58rem 1rem;
+  padding: 0.6rem 1.05rem;
   font-weight: 600;
   font-size: 0.85rem;
-  transition: background-color 0.15s, transform 0.1s, border-color 0.15s;
+  transition: all 0.16s ease;
 }
 
 .btn:active {
@@ -534,12 +563,14 @@
 }
 
 .btn--primary {
-  background: var(--primary);
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 60%, #db2777 100%);
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
 }
 
 .btn--primary:hover {
-  background: var(--primary-hover);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.36);
 }
 
 .btn--ghost {
@@ -551,11 +582,12 @@
 .btn--ghost:hover {
   background: var(--surface-hover);
   color: var(--text);
+  border-color: var(--primary);
 }
 
 .btn--danger {
   color: var(--danger);
-  border-color: rgba(239, 68, 68, 0.3);
+  border-color: rgba(225, 29, 72, 0.32);
 }
 
 .btn--danger:hover {
@@ -610,20 +642,21 @@
   font-size: 0.84rem;
 }
 
-/* Split-Screen Login Page */
+/* Royal Split-Screen Login Page */
 .auth-split {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.08fr 1fr;
 }
 
 .auth-showcase {
-  background: linear-gradient(145deg, #312e81 0%, #4f46e5 55%, #0891b2 100%);
+  background: linear-gradient(145deg, #2e1065 0%, #6d28d9 48%, #be185d 85%, #d97706 100%);
   color: #ffffff;
   padding: 2.5rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
 }
 
 .auth-showcase__brand {
@@ -633,32 +666,32 @@
 }
 
 .auth-showcase__logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.18);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1.5px solid rgba(251, 191, 36, 0.65);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
+  color: #fef3c7;
 }
 
 .auth-showcase__hero {
-  max-width: 460px;
+  max-width: 470px;
   margin: 2rem 0;
 }
 
 .auth-showcase__hero h2 {
-  font-size: 2.35rem;
-  line-height: 1.12;
+  font-size: 2.5rem;
+  line-height: 1.1;
   margin-bottom: 1rem;
 }
 
 .auth-showcase__hero p {
   font-size: 1rem;
-  opacity: 0.9;
+  opacity: 0.92;
   line-height: 1.6;
 }
 
@@ -669,17 +702,18 @@
 }
 
 .auth-feature {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(251, 191, 36, 0.35);
   border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
+  padding: 0.78rem 1rem;
   font-size: 0.88rem;
   font-weight: 500;
 }
 
 .auth-showcase__foot {
   font-size: 0.8rem;
-  opacity: 0.75;
+  color: #fde68a;
+  opacity: 0.9;
 }
 
 .auth-panel {
@@ -702,6 +736,7 @@
   max-width: 420px;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
   border-radius: var(--radius);
   padding: 2rem;
   box-shadow: var(--shadow-lg);
@@ -712,7 +747,7 @@
 }
 
 .auth-card__header h2 {
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
 }
@@ -741,19 +776,19 @@
   font-size: 0.86rem;
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  transition: background-color 0.15s, color 0.15s;
+  transition: all 0.15s ease;
 }
 
 .auth-tab--active {
-  background: var(--surface);
-  color: var(--primary);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(135deg, var(--primary), var(--magenta));
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.25);
 }
 
 .auth-error {
   background: var(--danger-soft);
   color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(225, 29, 72, 0.28);
   border-radius: var(--radius-sm);
   padding: 0.65rem 0.85rem;
   font-size: 0.84rem;
@@ -770,7 +805,7 @@
 .auth-submit {
   width: 100%;
   margin-top: 0.35rem;
-  padding: 0.72rem 1rem;
+  padding: 0.74rem 1rem;
 }
 
 .auth-divider {
